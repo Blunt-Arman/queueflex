@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueueFlex — Digital Flexible Queue Management System</title>
+  <meta name="description" content="Design Thinking Prototype: Join the queue. Leave the line. Keep your place.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-20">
+
+  <!-- Toast Notification Portal -->
+  <div id="toast-container"></div>
+
+  <!-- Global Application Header -->
+  <header id="main-nav" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo & Tagline -->
+      <a href="#/landing" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg shadow-md shadow-blue-600/20 group-hover:scale-105 transition">
+          Q
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 leading-none">
+            <span class="font-extrabold text-lg text-slate-900 tracking-tight">Queue<span class="text-blue-600">Flex</span></span>
+            <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">v1.0</span>
+          </div>
+          <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">Join the queue. Leave the line. Keep your place.</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="#/host" data-route="host" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          Host Dashboard
+        </a>
+
+        <a href="#/customer" data-route="customer" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          My Ticket
+        </a>
+
+        <a href="#/display" data-route="display" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition hidden md:inline-block">
+          TV Screen
+        </a>
+
+        <a href="#/qr" data-route="qr" class="nav-link px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition hidden sm:inline-block">
+          QR Poster
+        </a>
+
+        <!-- Sound Toggle -->
+        <button id="btn-toggle-sound" class="ml-1 sm:ml-2 p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition" title="Toggle Sound Chimes">
+          🔊 Sound On
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main View Dynamic Mount Container -->
+  <main id="app-root" class="flex-grow"></main>
+
+  <!-- Persistent Floating Evaluator Demo Sandbox Controller -->
+  <div id="demo-bar" class="demo-floating-bar flex items-center gap-2 text-white text-xs">
+    <div class="flex items-center gap-2 pr-2 border-r border-white/20 hidden sm:flex">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="font-bold tracking-wider uppercase text-[11px] text-slate-300">Demo Controller</span>
+    </div>
+
+    <button id="demo-sim-next" class="px-2.5 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold transition flex items-center gap-1" title="Call the next person">
+      <span>Call Next</span>
+    </button>
+
+    <button id="demo-sim-done" class="px-2.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition hidden sm:inline-flex" title="Complete service for current customer">
+      <span>Service Done</span>
+    </button>
+
+    <button id="demo-sim-add" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 font-semibold transition hidden sm:inline-flex" title="Add a customer to back of queue">
+      <span>+ Add Customer</span>
+    </button>
+
+    <button id="demo-multi-tab" class="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1" title="Open Customer Ticket in new tab to test real-time sync">
+      <span>Test Multi-Tab ↗</span>
+    </button>
+
+    <button id="demo-reset" class="px-2 py-1.5 rounded-full bg-rose-600/30 hover:bg-rose-600/50 text-rose-300 font-semibold transition" title="Reset sample queue">
+      <span>Reset</span>
+    </button>
+  </div>
+
+  <!-- Main Application Script (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
